@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    /* font-family: 'Poppins', sans-serif; */
+}
+
+body{
+    background-color: #c9d6ff;
+    /* background: linear-gradient(to right, #e2e2e2, #c9d6ff); */
+    /* background: linear-gradient(to right, #512da8, #fff1ff); */
+    background: linear-gradient(to right, #a0ffee, #fff1ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+
+
+
+
+header {
+    background: rgba(255, 255, 255, 0.2); /* Fond semi-transparent */
+    backdrop-filter: blur(10px); /* Effet de flou */
+    -webkit-backdrop-filter: blur(10px); /* Compatibilité Safari */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Légère ombre */
+    /* background: linear-gradient(to right, #ffffff, #ffffff); */
+    height: 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    font-size: 17px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 80px;
+    z-index: 99;
+    animation: loadAnimation 1s ease;
+}
+
+header nav a {
+    color: black;
+    font-size: 24px;
+    transition: .3s;
+    font-weight: 600;
+    margin-left: 60px;
+}
+
+header nav .active,
+header nav a:hover{
+    color: #23dcbb;
+}
+
+
+@keyframes loadAnimation{
+    0%{
+        opacity: 0;
+        transform: translateY(-100px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+@keyframes loadAnimation_top{
+    0%{
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}

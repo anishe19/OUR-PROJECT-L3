@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins&display=swap');
+
+
+
+body{
+    background-color: #c9d6ff;
+    background: linear-gradient(to right, #fff1ff, #a0ffee);
+}
+
+
+
+* {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+header {
+    background: rgba(255, 255, 255, 0.2); /* Fond semi-transparent */
+    backdrop-filter: blur(10px); /* Effet de flou */
+    -webkit-backdrop-filter: blur(10px); /* Compatibilité Safari */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Légère ombre */
+    /* background: linear-gradient(to right, #ffffff, #ffffff); */
+    height: 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    font-size: 17px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 80px;
+    z-index: 99;
+    animation: loadAnimation 1s ease;
+}
+
+header nav a {
+    /* margin-left: 60px; */
+    color: black;
+    font-size: 24px;
+    transition: .3s;
+    font-weight: 600;
+    margin-left: 60px;
+}
+
+header nav .active,
+header nav a:hover{
+    color: #23dcbb;
+}
+/* Appliquer une police de base et marges */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7; /* Fond de la page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Prendre toute la hauteur de la fenêtre */
+}
+
+/* Centrer le titre de la page */
+.page-title {
+    text-align: center;
+    color: #333; /* Couleur du texte */
+    margin-bottom: 20px; /* Espacement sous le titre */
+}
+
+/* Conteneur pour la table (centreur) */
+.table-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Style de la table */
+.student-table {
+    border-collapse: collapse;
+    width: 80%; /* La table occupe 80% de la largeur de la page */
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre autour de la table */
+}
+
+/* Style des en-têtes de la table */
+.student-table thead {
+    background-color: #80e0cc; /* Couleur de fond pour les en-têtes */
+    color: #333; /* Couleur du texte */
+}
+
+.student-table th, .student-table td {
+    padding: 12px; /* Espacement interne des cellules */
+    border: 1px solid #ddd; /* Bordure légère pour les cellules */
+    text-align: center; /* Centrer le contenu des cellules */
+}
+
+/* Lignes alternées de la table (lignes paires) */
+.student-table tr:nth-child(even) {
+    background-color: #f2f2f2; /* Fond gris clair pour les lignes paires */
+}
+
+/* Conteneur pour le bouton (centré sous la table) */
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: -150px;
+    margin-left: -400px;
+}
+
+/* Style du bouton */
+button {
+    background-color: #80e0cc; /* Couleur de fond */
+    color: white; /* Couleur du texte */
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 5px; /* Coins arrondis */
+    cursor: pointer; /* Curseur de type main lors du survol */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Effet au survol du bouton */
+button:hover {
+    background-color: #66d1a0; /* Couleur plus foncée au survol */
+    transform: scale(1.05); /* Agrandir légèrement au survol */
+}

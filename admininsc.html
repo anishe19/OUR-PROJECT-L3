@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Inscription</title>
+    <link rel="stylesheet" href="admininsc.css">
+</head>
+<body>
+    
+    <header>
+        <h1>A-Education</h1>
+        <nav>
+            <a href="interface.html" class="active">Home</a>
+            <a href="about.html"target="_blank">About</a>
+            <a href="service.html"target="_blank">Services</a>
+            <a href="contact.html"target="_blank">Contact</a>
+            <a href="loginex.html" target="_blank">Login</a>
+        </nav>
+    </header>
+
+
+
+
+     <!-- Titre de la page, centré -->
+     <!-- <h1 class="page-title">Liste des élèves</h1> -->
+
+     <!-- Conteneur pour la table centré -->
+     <div class="table-container">
+         <table class="student-table">
+             <thead>
+                 <tr>
+                     <th>ID</th>
+                     <th>Nom</th>
+                     <th>Prénom</th>
+                     <th>Année scolaire</th>
+                 </tr>
+             </thead>
+             <tbody>
+                 <!-- Ligne vide -->
+                 <tr>
+                     <td colspan="4"></td> <!-- Une cellule vide qui occupe toute la ligne -->
+                 </tr>
+             </tbody>
+         </table>
+     </div>
+ 
+     <!-- Bouton pour ajouter un élève, centré sous la table -->
+     <div class="button-container">
+         <button onclick="ajouterEleve()">Ajouter un élève</button>
+     </div>
+ 
+     <script>
+         // Fonction pour ajouter un élève à la table
+         function ajouterEleve() {
+             var table = document.querySelector("table tbody");
+             var newRow = table.insertRow();
+             var cell1 = newRow.insertCell(0); // ID
+             var cell2 = newRow.insertCell(1); // Nom
+             var cell3 = newRow.insertCell(2); // Prénom
+             var cell4 = newRow.insertCell(3); // Année scolaire
+ 
+             // Ajouter des valeurs par défaut
+             cell1.innerHTML = "1";
+             cell2.innerHTML = "Dupont";
+             cell3.innerHTML = "Jean";
+             cell4.innerHTML = "2025/2026";
+         }
+     </script>
+ 
+</body>
+</html>
