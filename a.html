@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="a.css">
+    <title>Login</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>A-Education</h1>
+        <nav>
+            <a href="interface.html" target="_blank">Home</a>
+            <a href="about.html"target="_blank">About</a>
+            <a href="service.html"target="_blank">Services</a>
+            <a href="contact.html"target="_blank">Contact</a>
+            <a href="loginex.html" target="_blank">Login</a>
+        </nav>
+    </header>
+
+    
+    <div class="container" id="loginContainer">
+        <h1>Login to your account</h1>
+        <form>
+            <label for="email">Email:</label>
+            <div class="custome-input">
+                <input type="email" name="email" placeholder="Your Email" autocomplete="off">
+                <i class='bx bx-at'></i>
+            </div>
+            <label for="password">Password:</label>
+            <div class="custome-input">
+                <input type="password" name="password" placeholder="Your Password">
+                <i class='bx bx-lock-alt'></i>
+            </div>
+            <button class="login">Login</button>
+            <div class="links">
+                <a href="#">Reset Password</a>
+                <a href="#">Don't have an account?</a>
+            </div>
+        </form>
+    </div>
+    
+    <div class="container" id="registerContainer" style="display: none;">
+        <h1>Create an account</h1>
+        <form>
+            <label for="username">Username:</label>
+            <div class="custome-input">
+                <input type="text" name="username" placeholder="Your Username" autocomplete="off">
+                <i class='bx bx-user'></i>
+            </div>
+            <label for="email">Email:</label>
+            <div class="custome-input">
+                <input type="email" name="email" placeholder="Your Email" autocomplete="off">
+                <i class='bx bx-at'></i>
+            </div>
+            <label for="password">Password:</label>
+            <div class="custome-input">
+                <input type="password" name="password" placeholder="Your Password">
+                <i class='bx bx-lock-alt'></i>
+            </div>
+            <label for="role">You are:</label>
+            <select name="role" id="role">
+                <option value="admin">Admin</option>  
+                <option value="student">Étudiant / Parent</option>
+                <option value="teacher">Professeur</option>
+            </select>
+
+
+
+
+<!-- 
+            <label for="role">You are:</label>
+            <div class="radio-group">
+                <label class="custom-radio">
+                    <input type="radio" name="role" value="student">
+                    <span class="radio-mark"></span>
+                    Étudiant / Parent
+                </label>
+            
+                <label class="custom-radio">
+                    <input type="radio" name="role" value="teacher">
+                    <span class="radio-mark"></span>
+                    Professeur
+                </label>
+            
+                <label class="custom-radio">
+                    <input type="radio" name="role" value="admin">
+                    <span class="radio-mark"></span>
+                    Admin
+                </label>
+            </div> -->
+            
+            <button class="login">Register</button>
+        </form>
+    </div>
+
+    <div class="buttons">
+        <button id="showLogin">Login</button>
+        <button id="showRegister">Register</button>
+    </div>
+    
+    <script src="a.js"></script>
+
+
+
+
+
+
+    <!-- <div class="container">
+        <h1>Login to your account</h1>
+        <form>
+            <label for="email">Email:</label>
+            <div class="custome-input">
+                <input type="email" name="email" placeholder="Your Email" autocomplete="off">
+                <i class='bx bx-at'></i>
+            </div>
+            <label for="password">Password:</label>
+            <div class="custome-input">
+                <input type="password" name="password" placeholder="Your Password">
+                <i class='bx bx-lock-alt'></i>
+            </div>
+            <button class="login">Login</button>
+            <div class="links">
+                <a href="#">Reset Password</a>
+                <a href="#">Don't have an account?</a>
+            </div>
+        </form>
+
+    </div> -->
+
+</body>
+
+</html>
