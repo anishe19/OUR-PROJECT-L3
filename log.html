@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinFlow Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="log.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <img src="./logo1.png" alt="Logo">
+          </div>
+      <div class="nav-menu">
+        <a href="log.html" class="nav-item active">
+          <i class="fas fa-home"></i>
+          <span>Home</span>
+        </a>
+        <a href="sudent.html" class="nav-item">
+            <i class="fas fa-user-graduate"></i>
+            <span>Students</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>Teachers</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class='fas fa-user-friends'></i>
+            <span>Parents</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class='fas fa-table'></i>
+            <span>School timetable </span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-chart-bar"></i>
+            <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class='far fa-calendar-alt'></i>
+            <span>Calendar</span>
+        </a>
+      </div>
+
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <div class="welcome-section">
+          <p class="greeting">Good afternoon, Admin,</p>
+          <h1 class="welcome-title">An overview of your academy.</h1>
+        </div>
+      </div>
+
+      <!-- Dashboard Container -->
+      <div class="dashboard-container">
+        <!-- Main Dashboard Content -->
+        <div class="dashboard-main">
+          <!-- Transfer Cards -->
+          <div class="transfer-cards">
+            <div class="transfer-card">
+              <div class="card-icon">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <p class="card-title">Students</p>
+              <h2 class="card-amount">120</h2>
+            </div>
+
+            <div class="transfer-card">
+              <div class="card-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+              </div>
+              <p class="card-title">Teachers</p>
+              <h2 class="card-amount">15</h2>
+            </div>
+
+            <div class="transfer-card">
+              <div class="card-icon">
+                <i class='fas fa-user-friends'></i>
+              </div>
+              <p class="card-title">Parent</p>
+              <h2 class="card-amount">394</h2>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="charts">
+        <div class="chart1">
+            <h2>Success rate (in each section)</h2>
+            <canvas id="myChart"></canvas>
+        </div>
+        <div class="chart2" id="doughnut-chart">
+            <h2>Employees</h2>
+            <canvas id="myChart2" ></canvas>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="chart1.js"></script>
+    <script src="chart2.js"></script>
+  </body>
+</html>
