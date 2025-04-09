@@ -325,60 +325,105 @@ body {
 
 
 
-.container{
-    padding: 20px;
-    box-shadow: 3px 3px 20px var(--dark1);
-    background: var(--dark3);
-    border-radius: 10px;
-    margin: 10px;
-    margin-top: 50px;
-}
+.container {
+    padding: 30px;
+    background-color: var(--white);
+    /* border-radius: var(--border-radius); */
+    border-radius:8px;
+    box-shadow: var(--card-shadow);
+    margin: 30px 0;
+    width: 100%;
+    transition: all 0.3s ease;
+  }
+  
+  .container:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  }
+  
 
-.container header .filterEntries{
+  .container header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
-}
-
-.filterEntries .entries{
-    color: var(--dark8);
-}
-
-.filterEntries .entries select, .filterEntries .filter input{
-    padding: 7px 10px;
-    border: 1px solid var(--dark6);
-    color: var(--dark8);
-    background: var(--dark4);
-    border-radius: 5px;
-    outline: none;
-    transition: 0.3s;
+    margin-bottom: 25px;
+  }
+  
+  .container header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  .container .addMemberBtn button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(66, 112, 244, 0.2);
+    transition: background-color 0.3s;
+  }
+  
+  .container .addMemberBtn button:hover {
+    background-color: var(--primary-dark);
+  }
+
+
+
+  .filterEntries .entries {
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 15px;
 }
 
-
-.filterEntries .entries select{
-    padding: 5px 10px;
+.filterEntries .entries select,
+.filterEntries .filter input {
+    padding: 8px 12px; 
+    border: 1px solid var(--gray-medium);
+    color: var(--text-primary);
+    background: var(--white);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 13px; 
+    box-shadow: var(--card-shadow);
+    height: 32px; 
+    min-width: 80px; 
 }
 
-.filterEntries .filter{
+.filterEntries .entries select:hover,
+.filterEntries .filter input:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(66, 112, 244, 0.1);
+}
+
+.filterEntries .entries select {
+    padding: 6px 10px;
+}
+
+.filterEntries .filter {
     display: flex;
     align-items: center;
+    gap: 8px;
 }
 
-.filter label{
-    color: var(--dark8);
-    margin-right: 5px;
+.filter label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.filter input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(66, 112, 244, 0.1);
 }
 
 
-.filter input:focus{
-    border-color: var(--dark7);
-}
 
-.container header .addMemberBtn {
-    margin-bottom: 15px;
-}
 
 header .addMemberBtn button, .popup header .closeBtn, .popup footer .submitBtn{
     padding: 9px 14px;
@@ -393,88 +438,54 @@ header .addMemberBtn button, .popup header .closeBtn, .popup footer .submitBtn{
     border-radius: 5px;
 }
 
-.addMemberBtn button:hover{
+/* .addMemberBtn button:hover{
     background: var(--dark5);
-}
+} */
+
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: var(--gray-light); /* Fond clair pour le tableau */
-}
-
-.container table{
-    border-collapse: collapse;
-    text-align: left;
-}
-
-table .heading{
-    background-color: var(--primary-light);
-    color: var(--text-primary);
-    font-size: 16px;
-    text-align: left;
-    padding: 12px 15px;
-}
-
-table .heading th {
-    font-weight: 600;
-}
-
-table .heading th:hover {
-    background-color: var(--primary-dark);
-    color: var(--white);
-    cursor: pointer;
-}
-
-table tr th, table tr td{
-    padding:3px 15px;
-    color: var(--dark8);
-    vertical-align: middle;
-}
-
-table tr th{
-    padding: 12px 15px;
-}
-
-table tr td:nth-child(1), table tr td:nth-child(2){
-    text-align: center;
-}
-
-table tr td img {
-    vertical-align: middle;
-}
-table tr:hover {
-    background-color: var(--gray-medium);
-    cursor: pointer;
-}
-
-table tr td {
-    padding: 12px 15px;
+    border-spacing: 0;
+    background-color: var(--white);
     font-size: 14px;
-    color: var(--text-secondary);
-    vertical-align: middle;
-    border-bottom: 1px solid var(--gray-medium);
+    color: var(--text-primary);
+    border-radius: 6px; 
+    overflow: hidden;
 }
 
-table tbody tr:first-child td{
-    border-top: 1px solid var(--dark6);
+table thead {
+    background-color: var(--gray-medium);
 }
 
-table tbody tr:nth-child(odd){
-    background: var(--dark9);
+table thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--gray-light);
 }
 
-table tbody tr:nth-child(odd) > td:nth-child(3){
-    background: var(--dark4);
+table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gray-light);
+    font-weight: 500;
 }
 
-table tr td{
-    font-size: 15px;
+table tbody tr:nth-child(odd) {
+    background-color: var(--gray-light);
 }
-table td {
-    font-size: 14px; /* taille de texte plus petite pour les valeurs */
-    font-weight: 500; /* poids de la police pour les valeurs */
-    color: var(--text-primary); /* couleur du texte des valeurs */
+
+table tbody tr:nth-child(even) {
+    background-color: var(--white);
 }
+
+table td img {
+    height: 40px;
+    width: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
 
 table td button {
     margin: 0 3px;
@@ -500,56 +511,68 @@ table td button {
     color: var(--dark8);
 }
 
-footer .pagination{
+footer .pagination {
     display: flex;
 }
 
-
-footer .pagination button{
+/* Style général des boutons de pagination */
+footer .pagination button {
     width: 40px;
-    padding: 5px 0;
-    color: var(--dark8);
-    background: transparent;
-    font-size: 16px;
+    padding: 6px 0;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-    pointer-events: auto;
     outline: none;
-    border: 1px solid var(--dark6);
+    border: 1px solid var(--gray-medium); /* ✅ Couleur de bordure comme les inputs */
     border-left: none;
-    margin: 0;
+    background-color: var(--gray-light); /* ✅ Couleur d’arrière-plan claire */
+    color: var(--text-primary); /* ✅ Texte assorti */
+    transition: background-color 0.3s;
+    
 }
 
-.pagination button:first-child{
-    width: 85px;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    border-left: 1px solid var(--dark6);
+/* ✅ Premier bouton (Previous) */
+.pagination button:first-child {
+    width: 90px;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-left: 1px solid var(--gray-medium);
+    background-color: var(--primary-color);
+    color: var(--white);/* ✅ Texte blanc */
     opacity: 0.6;
     pointer-events: none;
 }
 
-.pagination button:last-child{
-    width: 85px;
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
+/* ✅ Dernier bouton (Next) */
+.pagination button:last-child {
+    width: 90px;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    background-color: var(--primary-color);
+    color: var(--white); /* ✅ Texte blanc */
     opacity: 0.6;
     pointer-events: none;
 }
 
-.pagination button.active, .pagination button:hover{
-    background: var(--red1);
+/* ✅ Bouton actif ou au survol */
+.pagination button.active,
+.pagination button:hover {
+    background-color: var(--primary-dark); /* Couleur plus soutenue au hover */
+    color: var(--white);
 }
 
-
-.pagination button.act:first-child{
+/* ✅ Activer le bouton Previous si possible */
+.pagination button.act:first-child {
     opacity: 1;
     pointer-events: auto;
 }
 
-.pagination button.act:last-child{
+/* ✅ Activer le bouton Next si possible */
+.pagination button.act:last-child {
     opacity: 1;
     pointer-events: auto;
 }
+
 
 
 table tr .empty{
