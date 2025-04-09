@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FinFlow Dashboard</title>
+    <title>Student Dashboard</title>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
@@ -14,14 +14,14 @@
     <!-- Sidebar -->
     <div class="sidebar">
         <div class="logo">
-            <img src="./logo1.png" alt="Logo">
+            <img src="photoss/logo1.png" alt="Logo">
           </div>
       <div class="nav-menu">
-        <a href="log.html" class="nav-item active">
+        <a href="log.html" class="nav-item">
           <i class="fas fa-home"></i>
           <span>Home</span>
         </a>
-        <a href="#" class="nav-item">
+        <a href="#" class="nav-item active">
             <i class="fas fa-user-graduate"></i>
             <span>Students</span>
         </a>
@@ -53,22 +53,29 @@
       <div class="container">
 
         <header>
+            
+                
+              
+              
 
             <div class="filterEntries">
                 <div class="entries">
-                    Show <select name="" id="table_size">
+                    <span style="color: #2c2c2c;">Show :</span> 
+                    <select name="" id="table_size">
                         <option value="10">10</option>
                         <option value="20">20</option>
                         <option value="50">50</option>
                         <option value="100">100</option>
-                    </select> entries
+                    </select> 
+                    <span style="color: #2c2c2c;">entries.</span>
                 </div>
-
+            
                 <div class="filter">
-                    <label for="search">Search:</label>
+                    <label for="search" style="color: #2c2c2c;">Search :</label>
                     <input type="search" name="" id="search" placeholder="Enter name/city/post">
                 </div>
             </div>
+            
 
             <div class="addMemberBtn">
                 <button>New member</button>
@@ -76,7 +83,7 @@
 
         </header>
 
-
+        <div class="table-wrapper">
         <table >
 
             <thead>
@@ -96,11 +103,12 @@
             <tbody class="userInfo">
             </tbody>
 
-        </table>
+        </table> 
+    </div>
 
 
         <footer>
-            <span class="showEntries">Showing 1 to 10 of 50 entries</span>
+            <span class="showEntries" style="color: #2c2c2c;">Showing 1 to 10 of 50 entries</span>
             <div class="pagination">
             </div>
         </footer>
@@ -192,7 +200,6 @@
 
 
     <script src="script.js"></script>
-
       
     
   </body>
