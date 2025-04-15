@@ -168,7 +168,7 @@ function showInfo(){
             </tr>`
 
                 userInfo.innerHTML += createElement
-                table.style.minWidth = "1400px"
+                // table.style.minWidth = "1400px"
             }
         }
     }
@@ -176,7 +176,7 @@ function showInfo(){
 
     else{
         userInfo.innerHTML = `<tr class="employeeDetails"><td class="empty" colspan="11" align="center">No data available in table</td></tr>`
-        table.style.minWidth = "1400px"
+        // table.style.minWidth = "1400px"
     }
 }
 
