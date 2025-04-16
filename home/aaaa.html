@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet' />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background-color: #f2f7ff;
+      padding-top: 80px;
+      overflow-y: hidden;
+    }
+   
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #e0e0e0;
+      height: 80px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 80px;
+      z-index: 99;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: #0b63ce;
+    }
+
+    header nav a {
+      color: #1d1d1d;
+      font-size: 16px;
+      margin-left: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    header nav a:hover,
+    header nav .active {
+      color: #0b63ce;
+    }
+
+    .main-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      padding: 40px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      width: 400px;
+      padding: 30px 25px;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin-top: -10px;
+    }
+
+    .container h1 {
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #0b63ce;
+    }
+
+    form label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+
+    .custome-input {
+      position: relative;
+    }
+
+    .custome-input input {
+      width: 100%;
+      height: 46px;
+      padding-left: 20px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+
+    .custome-input i {
+      position: absolute;
+      font-size: 22px;
+      right: 10px;
+      top: 14px;
+      color: #999;
+    }
+
+    .custome-input input:focus {
+      border-color: #0b63ce;
+      outline: none;
+    }
+
+    .custome-input input:focus + i {
+      color: #0b63ce;
+    }
+
+    .login {
+      width: 100%;
+      background: #0b63ce;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login:hover {
+      background-color: #084aa8;
+    }
+
+    .links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .links a {
+      font-size: 14px;
+      color: #0b63ce;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    select {
+      width: 100%;
+      height: 46px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 6px;
+      padding-left: 15px;
+    }
+
+
+    .buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.buttons button {
+  background-color: #0b63ce;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  padding: 10px 30px;
+}
+
+.buttons button:hover {
+  background-color: #084aa8;
+}
+
+
+    /* .buttons {
+        position: fixed;
+    margin-top: -145px;    
+    margin-left: 680px;  
+}
+
+    .buttons button {
+      padding: 10px 30px; 
+      background-color: #0b63ce;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 0 1px;
+    }
+
+    .buttons button:hover {
+      background-color: #084aa8;
+    } */
+
+    .info-box {
+      max-width: 400px;
+      /* padding: 20px; */
+      /* background: #fff;
+      border-radius: 12px; 
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);*/
+      font-size: 18px;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .main-section {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header style="display: flex; justify-content: space-between; align-items: center; padding: 7px 20px; background-color: #ffffff; color: white;">
+    <h1 style="margin-left: 20px;">A-Education</h1>
+    <nav>
+      <div class="buttons">
+        <button style="padding: 8px 40px;" id="showLogin" type="button">Login</button>
+        <button style="padding: 8px 30px;" id="showRegister" type="button">Register</button>
+      </div>
+    </nav>
+  </header>
+  
+  
+  <!-- <header>
+    <h1>A-Education</h1>
+    <nav>
+      <a href="interface.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="service.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="loginex.html">Login</a> 
+    </nav>
+  </header> -->
+
+  <div class="main-section">
+    <div class="container" id="loginContainer">
+      <h1>Login to your account</h1>
+      <form>
+        <label>Email:</label>
+        <div class="custome-input">
+          <input type="email" name="email" placeholder="Your Email" autocomplete="off" />
+          <i class='bx bx-at'></i>
+        </div>
+        <label>Password:</label>
+        <div class="custome-input">
+          <input type="password" name="password" placeholder="Your Password" />
+          <i class='bx bx-lock-alt'></i>
+        </div>
+        <button class="login">Login</button>
+        <div class="links">
+          <a href="#">Reset Password</a>
+          <a href="#">Don't have an account?</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="container" id="registerContainer" style="display: none;">
+      <h1>Create an account</h1>
+      <form>
+        <label>Username:</label>
+        <div class="custome-input">
+          <input type="text" name="username" placeholder="Your Username" autocomplete="off" />
+          <i class='bx bx-user'></i>
+        </div>
+        <label>Email:</label>
+        <div class="custome-input">
+          <input type="email" name="email" placeholder="Your Email" autocomplete="off" />
+          <i class='bx bx-at'></i>
+        </div>
+        <label>Password:</label>
+        <div class="custome-input">
+          <input type="password" name="password" placeholder="Your Password" />
+          <i class='bx bx-lock-alt'></i>
+        </div>
+        <label>You are:</label>
+        <select>
+          <option value="admin">Admin</option>
+          <option value="student">Étudiant / Parent</option>
+          <option value="teacher">Professeur</option>
+        </select>
+        <button class="login">Register</button>
+      </form>
+    </div>
+
+    <div class="info-box">
+      <h3>Welcome !</h3>
+      <p>
+        Log in or register according to your school role.
+      </p>
+    </div>
+  </div>
+
+  <!-- <div class="buttons">
+    <button style="padding: 8px 40px;" id="showLogin" type="button">Login</button>
+    <button style="padding: 8px 30px;" id="showRegister" type="button">Register</button>
+  </div> -->
+
+ 
+  <script>
+  document.getElementById('showLogin').addEventListener('click', () => {
+    // Afficher le formulaire de login et masquer celui de l'inscription
+    document.getElementById('loginContainer').style.display = 'block';
+    document.getElementById('registerContainer').style.display = 'none';
+    
+    // Changer le texte dans la boîte d'information pour la page de login
+    document.querySelector('.info-box h3').textContent = 'Welcome!';
+    document.querySelector('.info-box p').textContent = 'Log in or register according to your school role.';
+  });
+  
+  document.getElementById('showRegister').addEventListener('click', () => {
+    // Afficher le formulaire d'inscription et masquer celui de login
+    document.getElementById('loginContainer').style.display = 'none';
+    document.getElementById('registerContainer').style.display = 'block';
+    
+    // Changer le texte dans la boîte d'information pour la page d'inscription
+    document.querySelector('.info-box h3').textContent = 'Sign up! !';
+    document.querySelector('.info-box p').textContent = 'Create an account to access your space based on your academic status.';
+  });
+  </script>
+</body>
+
+</html>
