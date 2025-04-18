@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+    <link rel="stylesheet" href="log.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-color: #007BFF;
+      --primary-light: #e6f0ff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #555;
+      --gray-medium: #ccc;
+      --gray-light: #f4f4f4;
+      --white: #fff;
+      --card-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: var(--gray-light);
+    }
+
+    h2 {
+      color: var(--text-primary);
+    }
+
+    button {
+      padding: 8px 14px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+      box-shadow: var(--card-shadow);
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .form-container {
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .form-container input {
+      padding: 7px 12px;
+      margin: 5px;
+      width: 120px;
+      border: 1px solid var(--gray-medium);
+      border-radius: 4px;
+      background: var(--white);
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--white);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid var(--gray-medium);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 600;
+    }
+
+    /* .sidebar {
+      display: none;
+    } */
+  </style>
+</head>
+<body>
+
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <img src="photoss/logo1.png" alt="Logo">
+              </div>
+          <div class="nav-menu">
+            <a href="log.html" class="nav-item active">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </a>
+            <a href="sudent.html" class="nav-item">
+                <div class="icon"><i class='bx bxs-objects-vertical-bottom'></i></div>
+                <span>Consulting the notes</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="icon"><i class="fa-solid fa-scroll"></i></div>
+                <span>School reports</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="icon"><i class="fa-solid fa-calendar-days"></i></div>
+                <span>Exam times</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="icon"><i class="fa-solid fa-user-xmark"></i></div>
+                <span>Absence tracking</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Teachers’ remarks</span>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="icon"><i class="far fa-calendar-check"></i></div>
+                <span>School events</span>
+            </a>
+          </div>
+    
+    
+        </div>
+    
+        <!-- Main Content -->
+        <div class="main-content">
+          <!-- Header -->
+          <div class="header">
+            <div class="welcome-section">
+              <p class="greeting">Good afternoon, Admin,</p>
+              <h1 class="welcome-title">An overview of your academy.</h1>
+            </div>
+          </div>
+
+
+
+
+  <h2>Liste des élèves</h2>
+
+  <button onclick="toggleForm()">Ajouter un note</button>
+
+  <div class="form-container" id="formContainer">
+    <input type="text" id="nom" placeholder="Nom de l'élève">
+    <input type="text" id="id" placeholder="ID">
+    <input type="number" id="m1" placeholder="Matière 1" step="1" min="0" max="20">
+    <button onclick="ajouterEleve()">Ajouter</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>ID</th>
+        <th>Matière 1</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <!-- Les lignes seront ajoutées ici -->
+    </tbody>
+  </table>
+
+  <script>
+    function toggleForm() {
+      const form = document.getElementById("formContainer");
+      form.style.display = form.style.display === "none" || form.style.display === "" ? "block" : "none";
+    }
+
+    function ajouterEleve() {
+      const nom = document.getElementById("nom").value.trim();
+      const id = document.getElementById("id").value.trim();
+      const m1 = parseInt(document.getElementById("m1").value);
+      const m2 = parseInt(document.getElementById("m2").value);
+      const m3 = parseInt(document.getElementById("m3").value);
+
+      if (!nom || !id || isNaN(m1) || isNaN(m2) || isNaN(m3)) {
+        alert("Veuillez remplir tous les champs correctement.");
+        return;
+      }
+
+      if (![m1, m2, m3].every(n => Number.isInteger(n) && n >= 0 && n <= 20)) {
+        alert("Les notes doivent être des entiers entre 0 et 20.");
+        return;
+      }
+
+      const moyenne = ((m1 + m2 + m3) / 3).toFixed(2);
+
+      const newRow = document.createElement("tr");
+      newRow.innerHTML = `
+        <td>${nom}</td>
+        <td>${id}</td>
+        <td>${m1}</td>
+        <td>${m2}</td>
+        <td>${m3}</td>
+        <td>${moyenne}</td>
+      `;
+      document.getElementById("tableBody").appendChild(newRow);
+
+      // Réinitialisation
+      document.getElementById("nom").value = "";
+      document.getElementById("id").value = "";
+      document.getElementById("m1").value = "";
+      document.getElementById("m2").value = "";
+      document.getElementById("m3").value = "";
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+<!--<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestion des Notes</title>
+  <link rel="stylesheet" href="log.css" />
+  <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="filterEntries">
+      <div class="entries">
+        <span>Show :</span>
+        <select id="table_size">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+        </select>
+        <span>entries.</span>
+      </div>
+      <div class="filter">
+        <label for="search">Search (Class):</label>
+        <input type="search" id="search" placeholder="Enter class number">
+      </div>
+    </div>
+  </header>
+
+  <div class="table-wrapper">
+    <table id="studentTable">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Full Name</th>
+          <th>Class</th>
+          <th>Module 1</th>
+          <th>Module 2</th>
+          <th>Module 3</th>
+          <th>Module 4</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody class="userInfo">
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span class="showEntries">Showing entries</span>
+    <div class="pagination"></div>
+  </footer>
+</div>
+
+<div class="dark_bg" id="noteModal">
+  <div class="popup">
+    <header>
+      <h3>Modifier les Notes</h3>
+      <button class="closeBtn" onclick="closeModal()">&times;</button>
+    </header>
+    <form id="noteForm">
+      <input type="number" id="note1" placeholder="Module 1" min="0" max="20">
+      <input type="number" id="note2" placeholder="Module 2" min="0" max="20">
+      <input type="number" id="note3" placeholder="Module 3" min="0" max="20">
+      <input type="number" id="note4" placeholder="Module 4" min="0" max="20">
+      <button type="submit" class="btn">Enregistrer</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const data = [
+    { id: 1, name: "Ali Benali", class: "1A", m1: "-", m2: "-", m3: "-", m4: "-" },
+    { id: 2, name: "Sara Khelifi", class: "2B", m1: 15, m2: 14, m3: "-", m4: "-" },
+    { id: 3, name: "Yassine Omar", class: "1A", m1: 10, m2: 12, m3: 11, m4: 16 },
+  ];
+
+  let currentPage = 1;
+  let rowsPerPage = 10;
+  let filteredData = [...data];
+  let currentEditIndex = null;
+
+  const tableBody = document.querySelector('.userInfo');
+  const pagination = document.querySelector('.pagination');
+  const searchInput = document.getElementById('search');
+  const tableSize = document.getElementById('table_size');
+
+  function renderTable() {
+    tableBody.innerHTML = "";
+    let start = (currentPage - 1) * rowsPerPage;
+    let end = start + rowsPerPage;
+    let paginatedItems = filteredData.slice(start, end);
+
+    paginatedItems.forEach((student, index) => {
+      let row = `
+        <tr>
+          <td>${student.id}</td>
+          <td>${student.name}</td>
+          <td>${student.class}</td>
+          <td>${student.m1}</td>
+          <td>${student.m2}</td>
+          <td>${student.m3}</td>
+          <td>${student.m4}</td>
+          <td>
+            <button class="btn" onclick="openModal(${start + index})"><i class="fa-regular fa-pen-to-square"></i></button>
+            <button class="btn" onclick="alert('Voir détails')"><i class="fa-regular fa-eye"></i></button>
+            <button class="btn" onclick="deleteStudent(${start + index})"><i class="fa-regular fa-trash-can"></i></button>
+          </td>
+        </tr>
+      `;
+      tableBody.innerHTML += row;
+    });
+
+    document.querySelector(".showEntries").textContent =
+      `Showing ${start + 1} to ${Math.min(end, filteredData.length)} of ${filteredData.length} entries`;
+    renderPagination();
+  }
+
+  function renderPagination() {
+    pagination.innerHTML = "";
+    let pageCount = Math.ceil(filteredData.length / rowsPerPage);
+    for (let i = 1; i <= pageCount; i++) {
+      let btn = document.createElement('button');
+      btn.textContent = i;
+      btn.onclick = () => {
+        currentPage = i;
+        renderTable();
+      };
+      if (i === currentPage) btn.style.backgroundColor = "#4CAF50";
+      pagination.appendChild(btn);
+    }
+  }
+
+  function openModal(index) {
+    currentEditIndex = index;
+    const student = filteredData[index];
+    document.getElementById('note1').value = student.m1 !== "-" ? student.m1 : "";
+    document.getElementById('note2').value = student.m2 !== "-" ? student.m2 : "";
+    document.getElementById('note3').value = student.m3 !== "-" ? student.m3 : "";
+    document.getElementById('note4').value = student.m4 !== "-" ? student.m4 : "";
+    document.getElementById('noteModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('noteModal').style.display = 'none';
+  }
+
+  document.getElementById('noteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (currentEditIndex !== null) {
+      let student = filteredData[currentEditIndex];
+      student.m1 = document.getElementById('note1').value || "-";
+      student.m2 = document.getElementById('note2').value || "-";
+      student.m3 = document.getElementById('note3').value || "-";
+      student.m4 = document.getElementById('note4').value || "-";
+      renderTable();
+      closeModal();
+    }
+  });
+
+  function deleteStudent(index) {
+    const globalIndex = data.findIndex(s => s.id === filteredData[index].id);
+    if (globalIndex > -1) data.splice(globalIndex, 1);
+    filteredData = [...data];
+    renderTable();
+  }
+
+  searchInput.addEventListener("input", () => {
+    const val = searchInput.value.toLowerCase();
+    filteredData = data.filter(stu => stu.class.toLowerCase().includes(val));
+    currentPage = 1;
+    renderTable();
+  });
+
+  tableSize.addEventListener("change", () => {
+    rowsPerPage = parseInt(tableSize.value);
+    currentPage = 1;
+    renderTable();
+  });
+
+  renderTable();
+</script>
+</body>
+</html>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gestion des Notes</title>
+  <style>
+    /* Style général (issu de ton gabarit) */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .btn {
+      padding: 4px 8px;
+      margin: 2px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+    .filterEntries, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pagination button {
+      margin: 2px;
+    }
+
+    /* Popup */
+    .dark_bg {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .popup {
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 8px;
+    }
+    .closeBtn {
+      float: right;
+      font-size: 20px;
+      background: none;
+      border: none;
+      color: red;
+      cursor: pointer;
+    }
+    .popup input {
+      width: 100%;
+      margin: 5px 0;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="filterEntries">
+      <div class="entries">
+        <span>Show :</span>
+        <select id="table_size">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+        </select>
+        <span>entries.</span>
+      </div>
+      <div class="filter">
+        <label for="search">Search (Class):</label>
+        <input type="search" id="search" placeholder="Enter class number">
+      </div>
+    </div>
+  </header>
+
+  <div class="table-wrapper">
+    <table id="studentTable">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Full Name</th>
+          <th>Class</th>
+          <th>Module 1</th>
+          <th>Module 2</th>
+          <th>Module 3</th>
+          <th>Module 4</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody class="userInfo">
+        <!-- Dynamically added -->
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span class="showEntries">Showing entries</span>
+    <div class="pagination"></div>
+  </footer>
+</div>
+
+<!-- Popup -->
+<div class="dark_bg" id="noteModal">
+  <div class="popup">
+    <header>
+      <h3>Modifier les Notes</h3>
+      <button class="closeBtn" onclick="closeModal()">&times;</button>
+    </header>
+    <form id="noteForm">
+      <input type="number" id="note1" placeholder="Module 1" min="0" max="20">
+      <input type="number" id="note2" placeholder="Module 2" min="0" max="20">
+      <input type="number" id="note3" placeholder="Module 3" min="0" max="20">
+      <input type="number" id="note4" placeholder="Module 4" min="0" max="20">
+      <button type="submit" class="btn">Enregistrer</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const data = [
+    { id: 1, name: "Ali Benali", class: "1A", m1: "-", m2: "-", m3: "-", m4: "-" },
+    { id: 2, name: "Sara Khelifi", class: "2B", m1: 15, m2: 14, m3: "-", m4: "-" },
+    { id: 3, name: "Yassine Omar", class: "1A", m1: 10, m2: 12, m3: 11, m4: 16 },
+  ];
+
+  let currentPage = 1;
+  let rowsPerPage = 10;
+  let filteredData = [...data];
+  let currentEditIndex = null;
+
+  const tableBody = document.querySelector('.userInfo');
+  const pagination = document.querySelector('.pagination');
+  const searchInput = document.getElementById('search');
+  const tableSize = document.getElementById('table_size');
+
+  function renderTable() {
+    tableBody.innerHTML = "";
+    let start = (currentPage - 1) * rowsPerPage;
+    let end = start + rowsPerPage;
+    let paginatedItems = filteredData.slice(start, end);
+
+    paginatedItems.forEach((student, index) => {
+      let row = `
+        <tr>
+          <td>${student.id}</td>
+          <td>${student.name}</td>
+          <td>${student.class}</td>
+          <td>${student.m1}</td>
+          <td>${student.m2}</td>
+          <td>${student.m3}</td>
+          <td>${student.m4}</td>
+          <td>
+            <button class="btn" onclick="openModal(${start + index})">Edit</button>
+            <button class="btn" onclick="alert('Voir détails')">Seen</button>
+            <button class="btn" onclick="deleteStudent(${start + index})">Delete</button>
+          </td>
+        </tr>
+      `;
+      tableBody.innerHTML += row;
+    });
+
+    document.querySelector(".showEntries").textContent =
+      `Showing ${start + 1} to ${Math.min(end, filteredData.length)} of ${filteredData.length} entries`;
+    renderPagination();
+  }
+
+  function renderPagination() {
+    pagination.innerHTML = "";
+    let pageCount = Math.ceil(filteredData.length / rowsPerPage);
+    for (let i = 1; i <= pageCount; i++) {
+      let btn = document.createElement('button');
+      btn.textContent = i;
+      btn.onclick = () => {
+        currentPage = i;
+        renderTable();
+      };
+      if (i === currentPage) btn.style.backgroundColor = "#4CAF50";
+      pagination.appendChild(btn);
+    }
+  }
+
+  function openModal(index) {
+    currentEditIndex = index;
+    const student = filteredData[index];
+    document.getElementById('note1').value = student.m1 !== "-" ? student.m1 : "";
+    document.getElementById('note2').value = student.m2 !== "-" ? student.m2 : "";
+    document.getElementById('note3').value = student.m3 !== "-" ? student.m3 : "";
+    document.getElementById('note4').value = student.m4 !== "-" ? student.m4 : "";
+    document.getElementById('noteModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('noteModal').style.display = 'none';
+  }
+
+  document.getElementById('noteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (currentEditIndex !== null) {
+      let student = filteredData[currentEditIndex];
+      student.m1 = document.getElementById('note1').value || "-";
+      student.m2 = document.getElementById('note2').value || "-";
+      student.m3 = document.getElementById('note3').value || "-";
+      student.m4 = document.getElementById('note4').value || "-";
+      renderTable();
+      closeModal();
+    }
+  });
+
+  function deleteStudent(index) {
+    const globalIndex = data.findIndex(s => s.id === filteredData[index].id);
+    if (globalIndex > -1) data.splice(globalIndex, 1);
+    filteredData = [...data];
+    renderTable();
+  }
+
+  searchInput.addEventListener("input", () => {
+    const val = searchInput.value.toLowerCase();
+    filteredData = data.filter(stu => stu.class.toLowerCase().includes(val));
+    currentPage = 1;
+    renderTable();
+  });
+
+  tableSize.addEventListener("change", () => {
+    rowsPerPage = parseInt(tableSize.value);
+    currentPage = 1;
+    renderTable();
+  });
+
+  renderTable();
+</script>
+</body>
+</html>
