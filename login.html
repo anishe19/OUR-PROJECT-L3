@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      src="https://kit.fontawesome.com/64d58efce2.js"
+      crossorigin="anonymous"
+    ></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Login</title>
+    <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap");
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        
+        body,
+        input {
+          font-family: "Poppins", sans-serif;
+        }
+        
+        .container {
+          position: relative;
+          width: 100%;
+          background-color: #fff;
+          min-height: 100vh;
+          overflow: hidden;
+        }
+        
+        .forms-container {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          top: 0;
+          left: 0;
+        }
+        
+        .signin-signup {
+          position: absolute;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          left: 75%;
+          width: 50%;
+          transition: 1s 0.7s ease-in-out;
+          display: grid;
+          grid-template-columns: 1fr;
+          z-index: 5;
+        }
+        
+        form {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          padding: 0rem 5rem;
+          transition: all 0.2s 0.7s;
+          overflow: hidden;
+          grid-column: 1 / 2;
+          grid-row: 1 / 2;
+        }
+        
+        form.sign-up-form {
+          opacity: 0;
+          z-index: 1;
+        }
+        
+        form.sign-in-form {
+          z-index: 2;
+        }
+        
+        .title {
+          font-size: 2.2rem;
+          color: #444;
+          margin-bottom: 10px;
+        }
+        
+        .input-field {
+          max-width: 380px;
+          width: 100%;
+          background-color: #f0f0f0;
+          margin: 10px 0;
+          height: 55px;
+          border-radius: 55px;
+          display: grid;
+          grid-template-columns: 15% 85%;
+          padding: 0 0.4rem;
+          position: relative;
+        }
+        
+        .input-field i {
+          text-align: center;
+          line-height: 55px;
+          color: #acacac;
+          transition: 0.5s;
+          font-size: 1.1rem;
+        }
+        
+        .input-field input {
+          background: none;
+          outline: none;
+          border: none;
+          line-height: 1;
+          font-weight: 600;
+          font-size: 1.1rem;
+          color: #333;
+        }
+        
+        .input-field input::placeholder {
+          color: #aaa;
+          font-weight: 500;
+        }
+        
+        .social-text {
+          padding: 0.7rem 0;
+          font-size: 1rem;
+        }
+        
+        .social-media {
+          display: flex;
+          justify-content: center;
+        }
+        
+        .social-icon {
+          height: 46px;
+          width: 46px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin: 0 0.45rem;
+          color: #333;
+          border-radius: 50%;
+          border: 2px solid #4e4e4e;
+          text-decoration: none;
+          font-size: 1.1rem;
+          transition: 0.3s;
+        }
+        
+        .social-icon:hover {
+          color: #20b8ff;
+          border-color: #4481eb;
+        }
+        
+        .btn {
+          width: 200px;
+          background-color: #5995fd;
+          border: none;
+          outline: none;
+          height: 45px;
+          border-radius: 40px;
+          color: #fff;
+          text-transform: uppercase;
+          font-weight: 600;
+          margin: 10px 0;
+          cursor: pointer;
+          transition: 0.5s;
+        }
+        
+        .btn:hover {
+          background-color: #2d5baa;
+        }
+        .panels-container {
+          position: absolute;
+          height: 100%;
+          width: 100%;
+          top: 0;
+          left: 0;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+        }
+        
+        
+        
+        
+        
+        .panel {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          justify-content: space-around;
+          text-align: center;
+          z-index: 6;
+        }
+        
+        .left-panel {
+          pointer-events: all;
+          padding: 3rem 17% 2rem 12%;
+        }
+        
+        .right-panel {
+          pointer-events: none;
+          padding: 3rem 12% 2rem 17%;
+        }
+        
+        .panel .content {
+          color: #fff;
+          transition: transform 0.9s ease-in-out;
+          transition-delay: 0.6s;
+        }
+        
+        .panel h3 {
+          font-weight: 600;
+          line-height: 1;
+          font-size: 1.5rem;
+        }
+        
+        .panel p {
+          font-size: 0.95rem;
+          padding: 0.7rem 0;
+        }
+        
+        .btn.transparent {
+          margin: 0;
+          background: none;
+          /* border: 3px solid #fff; */
+          border: 3px solid #4481eb;;
+          width: 130px;
+          height: 41px;
+          font-weight: 600;
+          font-size: 0.8rem;
+        }
+        
+        .right-panel .image,
+        .right-panel .content {
+          transform: translateX(800px);
+        }
+        
+        /* ANIMATION */
+        
+        .container.sign-up-mode:before {
+          transform: translate(100%, -50%);
+          right: 52%;
+        }
+        
+        .container.sign-up-mode .left-panel .image,
+        .container.sign-up-mode .left-panel .content {
+          transform: translateX(-800px);
+        }
+        
+        .container.sign-up-mode .signin-signup {
+          left: 25%;
+        }
+        
+        .container.sign-up-mode form.sign-up-form {
+          opacity: 1;
+          z-index: 2;
+        }
+        
+        .container.sign-up-mode form.sign-in-form {
+          opacity: 0;
+          z-index: 1;
+        }
+        
+        .container.sign-up-mode .right-panel .image,
+        .container.sign-up-mode .right-panel .content {
+          transform: translateX(0%);
+        }
+        
+        .container.sign-up-mode .left-panel {
+          pointer-events: none;
+        }
+        
+        .container.sign-up-mode .right-panel {
+          pointer-events: all;
+        }
+        
+        @media (max-width: 870px) {
+          .container {
+            min-height: 800px;
+            height: 100vh;
+          }
+          .signin-signup {
+            width: 100%;
+            top: 95%;
+            transform: translate(-50%, -100%);
+            transition: 1s 0.8s ease-in-out;
+          }
+        
+          .signin-signup,
+          .container.sign-up-mode .signin-signup {
+            left: 50%;
+          }
+        
+          .panels-container {
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr 2fr 1fr;
+          }
+        
+          .panel {
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            padding: 2.5rem 8%;
+            grid-column: 1 / 2;
+          }
+        
+          .right-panel {
+            grid-row: 3 / 4;
+          }
+        
+          .left-panel {
+            grid-row: 1 / 2;
+          }
+        
+          .image {
+            width: 200px;
+            transition: transform 0.9s ease-in-out;
+            transition-delay: 0.6s;
+          }
+        
+          .panel .content {
+            padding-right: 15%;
+            transition: transform 0.9s ease-in-out;
+            transition-delay: 0.8s;
+          }
+        
+          .panel h3 {
+            font-size: 1.2rem;
+          }
+        
+          .panel p {
+            font-size: 0.7rem;
+            padding: 0.5rem 0;
+          }
+        
+          .btn.transparent {
+            width: 110px;
+            height: 35px;
+            font-size: 0.7rem;
+          }
+        
+          .container:before {
+            width: 1500px;
+            height: 1500px;
+            transform: translateX(-50%);
+            left: 30%;
+            bottom: 68%;
+            right: initial;
+            top: initial;
+            transition: 2s ease-in-out;
+          }
+        
+          .container.sign-up-mode:before {
+            transform: translate(-50%, 100%);
+            bottom: 32%;
+            right: initial;
+          }
+        
+          .container.sign-up-mode .left-panel .image,
+          .container.sign-up-mode .left-panel .content {
+            transform: translateY(-300px);
+          }
+        
+          .container.sign-up-mode .right-panel .image,
+          .container.sign-up-mode .right-panel .content {
+            transform: translateY(0px);
+          }
+        
+          .right-panel .image,
+          .right-panel .content {
+            transform: translateY(300px);
+          }
+        
+          .container.sign-up-mode .signin-signup {
+            top: 5%;
+            transform: translate(-50%, 0);
+          }
+        }
+        
+        @media (max-width: 570px) {
+          form {
+            padding: 0 1.5rem;
+          }
+        
+          .image {
+            display: none;
+          }
+          .panel .content {
+            padding: 0.5rem 1rem;
+          }
+          .container {
+            padding: 1.5rem;
+          }
+        
+          .container:before {
+            bottom: 72%;
+            left: 50%;
+          }
+        
+          .container.sign-up-mode:before {
+            bottom: 28%;
+            left: 50%;
+          }
+        }
+
+        /* --------------------------------------------------------------------------------------------------------------- */
+        .panels-container .panel .content h3 {
+           font-size: 2rem; /* taille plus grande du titre */
+           color: #4481eb;
+        }
+        .panels-container .panel .content p {
+           font-size: 1.2rem; /* taille plus grande du texte */
+           color: #4481eb;
+        }
+        .panels-container .panel .content .btn {
+           font-size: 1.1rem; /* taille plus grande du bouton */
+           padding: 8px 24px; /* pour un bouton plus large et espacé */
+           color: #4481eb;
+        }
+
+        .input-field select {
+  background: none;
+  outline: none;
+  border: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+  padding: 0 10px;
+  width: 100%;
+  appearance: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.input-field select:focus {
+  outline: none;
+}
+
+
+
+#parent-options {
+  display: none; /* géré par JS */
+  flex-direction: row; /* côte à côte */
+  justify-content: flex-start;
+  align-items: center;
+  background-color: #f0f0f0;
+  border-radius: 55px;
+  padding: 10px 20px;
+  max-width: 380px;
+  width: 100%;
+  margin-top: 10px;
+  gap: 20px; /* espace entre les deux options */
+}
+
+#parent-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #444;
+}
+
+#parent-options input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #5995fd;
+  cursor: pointer;
+}
+
+
+
+
+        </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="forms-container">
+        <div class="signin-signup">
+          <form action="#" class="sign-in-form">
+            <h2 class="title">Sign in</h2>
+            <div class="input-field">
+              <i class="fas fa-user"></i>
+              <input type="text" placeholder="Username" />
+            </div>
+          
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="password" placeholder="Password" />
+            </div>
+          
+            <!-- Select Role -->
+            <div class="input-field">
+              <i class="fas fa-user-tag"></i>
+              <select id="role-select">
+                <option value="">-- Select your role --</option>
+                <option value="admin">Admin</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="parent">Parent</option>
+              </select>
+            </div>
+          
+            <!-- Parent sub-selection (shown only if Parent is selected) -->
+<div class="input-field" id="parent-options">
+    <label><input type="radio" name="parent-type" value="father" /> Father</label>
+    <label><input type="radio" name="parent-type" value="mother" /> Mother</label>
+  </div>
+          
+            <input type="submit" value="Login" class="btn solid" />
+          
+            <p class="social-text">Or Sign in with social platforms</p>
+            <div class="social-media">
+              <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </form>
+          
+          <form action="#" class="sign-up-form">
+            <h2 class="title">Sign up</h2>
+            <div class="input-field">
+              <i class="fas fa-user"></i>
+              <input type="text" placeholder="Username" />
+            </div>
+            <div class="input-field">
+              <i class="fas fa-envelope"></i>
+              <input type="email" placeholder="Email" />
+            </div>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="password" placeholder="Password" />
+            </div>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input type="password" placeholder="Confirm Password" id="confirm-password" />
+            </div>            
+            <input type="submit" class="btn" value="Sign up" />
+            <p class="social-text">Or Sign up with social platforms</p>
+            <div class="social-media">
+              <a href="#" class="social-icon">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-icon">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-icon">
+                <i class="fab fa-google"></i>
+              </a>
+              <a href="#" class="social-icon">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </form>
+        </div>
+        </div>
+
+        <div class="panels-container">
+            <div class="panel left-panel">
+                <div class="content">
+                    <h3>New here ?</h3>
+                    <p>If you want to use our website as an Admin , Register with your personal details.</p>
+                    <button class="btn transparent" id="sign-up-btn">Sign up</button>
+                </div>
+            </div>
+            <div class="panel right-panel">
+                <div class="content">
+                    <h3>One of us ?</h3>
+                    <p>Enter your personal details to use all of site features</p>
+                    <button class="btn transparent" id="sign-in-btn">Sign in</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+   const sign_in_btn = document.querySelector("#sign-in-btn");
+  const sign_up_btn = document.querySelector("#sign-up-btn");
+  const container = document.querySelector(".container");
+
+  sign_up_btn.addEventListener("click", () => {
+    container.classList.add("sign-up-mode");
+  });
+
+  sign_in_btn.addEventListener("click", () => {
+    container.classList.remove("sign-up-mode");
+  });
+
+  const roleSelect = document.getElementById("role-select");
+  const parentOptions = document.getElementById("parent-options");
+
+  roleSelect.addEventListener("change", () => {
+    if (roleSelect.value === "parent") {
+      parentOptions.style.display = "flex";
+    } else {
+      parentOptions.style.display = "none";
+    }
+  });
+
+  // VALIDATION FONCTION
+  function showError(input, message) {
+    alert(message);
+    input.focus();
+  }
+
+  // LOGIN VALIDATION
+  document.querySelector(".sign-in-form").addEventListener("submit", function (e) {
+    const username = this.querySelector('input[type="text"]');
+    const password = this.querySelector('input[type="password"]');
+    const role = this.querySelector("#role-select");
+
+    if (username.value.trim() === "") {
+      e.preventDefault();
+      return showError(username, "Username is required.");
+    }
+
+    if (password.value.trim() === "") {
+      e.preventDefault();
+      return showError(password, "Password is required.");
+    }
+
+    if (password.value.length < 8) {
+      e.preventDefault();
+      return showError(password, "Password must be at least 8 characters.");
+    }
+
+    if (role.value === "") {
+      e.preventDefault();
+      return showError(role, "Please select your role.");
+    }
+
+    if (role.value === "parent") {
+      const parentType = this.querySelector('input[name="parent-type"]:checked');
+      if (!parentType) {
+        e.preventDefault();
+        return alert("Please select parent type (Father or Mother).");
+      }
+    }
+  });
+
+  // SIGN UP VALIDATION
+document.querySelector(".sign-up-form").addEventListener("submit", function (e) {
+  let isValid = true;
+  const usernameField = this.querySelector('.input-field:nth-child(2)');
+  const emailField = this.querySelector('.input-field:nth-child(3)');
+  const passwordField = this.querySelector('.input-field:nth-child(4)');
+  const confirmField = this.querySelector('.input-field:nth-child(5)');
+
+  const username = usernameField.querySelector('input');
+  const email = emailField.querySelector('input');
+  const password = passwordField.querySelector('input');
+  const confirmPassword = confirmField.querySelector('input');
+
+  clearError(usernameField);
+  clearError(emailField);
+  clearError(passwordField);
+  clearError(confirmField);
+
+  if (username.value.trim() === "") {
+    showError(usernameField, "Username is required.");
+    isValid = false;
+  }
+
+  if (email.value.trim() === "") {
+    showError(emailField, "Email is required.");
+    isValid = false;
+  }
+
+  if (password.value.trim() === "") {
+    showError(passwordField, "Password is required.");
+    isValid = false;
+  } else if (password.value.length < 8) {
+    showError(passwordField, "Password must be at least 8 characters.");
+    isValid = false;
+  }
+
+  if (confirmPassword.value.trim() === "") {
+    showError(confirmField, "Please confirm your password.");
+    isValid = false;
+  } else if (confirmPassword.value !== password.value) {
+    showError(confirmField, "Passwords do not match.");
+    isValid = false;
+  }
+
+  if (!isValid) e.preventDefault();
+});
+
+</script>
+
+   
+  </body>
+</html>
